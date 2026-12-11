@@ -1,0 +1,32 @@
+services:
+  app:
+    build: .
+    # SSH is not needed locally, disabling it also skips the SSH host key generation
+    command: ["bash", "-c", "touch /etc/service/sshd/down && exec /sbin/my_init"]
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    volumes:
+      - .:/var/www/current
+    working_dir: /var/www/current
+    environment:
+      DATABASE_URL: "mysql://enhavo:enhavo@db:3306/enhavo?serverVersion=12.3.0-MariaDB&charset=utf8mb4"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:12.3
+    environment:
+      MARIADB_DATABASE: enhavo
+      MARIADB_USER: enhavo
+      MARIADB_PASSWORD: enhavo
+      MARIADB_ROOT_PASSWORD: root
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - ./var/mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20

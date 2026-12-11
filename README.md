@@ -66,6 +66,29 @@ $ bin/console doctrine:migrations:migrate
 $ yarn build
 ```
 
+Docker
+------
+
+The project comes with a `Dockerfile` based on the
+[enhavo-app](https://hub.docker.com/r/enhavo/enhavo-app) image and a `compose.yaml`
+with a MariaDB database. The project directory is mounted into the container and
+the database is stored in `var/mysql`.
+
+```
+$ docker compose up -d
+$ docker compose exec app composer install
+$ docker compose exec app yarn install
+$ docker compose exec app yarn build
+$ docker compose exec app bin/console doctrine:migrations:migrate
+```
+
+Open [http://localhost:8080](http://localhost:8080). The database is available
+on `localhost:3306` (user `enhavo`, password `enhavo`, database `enhavo`).
+Change the ports with `HTTP_PORT` and `DB_PORT` if they are already in use.
+
+Add packages or other changes for the container to the `Dockerfile` and rebuild
+with `docker compose up -d --build`.
+
 Frontend
 --------
 
