@@ -1,0 +1,13 @@
+enhavo_media_file_show:
+    path: /file/show/{id}/{shortMd5Checksum}/{filename}
+    defaults:
+        _expose: template
+        _endpoint:
+            type: template_file
+
+enhavo_media_file_format:
+    path: /file/format/{id}/{format}/{shortMd5Checksum}/{filename}
+    defaults:
+        _expose: template
+        _endpoint:
+            type: template_file

@@ -1,0 +1,12 @@
+{
+  "name": "app_text-simple",
+  "type": "block",
+  "template": "theme/block/text.html.twig",
+  "children": [],
+  "data": {
+    "block": {
+      "title": "Dies ist eine Headline",
+      "text": "expr:lorem_ipsum()"
+    }
+  }
+}

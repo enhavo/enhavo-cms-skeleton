@@ -1,0 +1,7 @@
+enhavo_dashboard_admin:
+    resource: "@EnhavoDashboardBundle/Resources/config/routes/admin/*"
+    prefix: /admin/dashboard
+
+enhavo_dashboard_admin_api:
+    resource: "@EnhavoDashboardBundle/Resources/config/routes/admin_api/*"
+    prefix: /admin/api/dashboard

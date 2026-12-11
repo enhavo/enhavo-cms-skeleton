@@ -1,0 +1,76 @@
+Enhavo CMS Skeleton
+===================
+
+Project skeleton for [enhavo](https://github.com/enhavo/enhavo) 0.15 (Symfony 6.4).
+
+Requirements
+------------
+
+- PHP >= 8.3
+- Composer
+- Node.js with Corepack enabled (`corepack enable`), Yarn 4 is bundled in `.yarn/releases`
+- A database (e.g. MySQL/MariaDB)
+- Optional: [enhavo-cli](https://github.com/enhavo/enhavo-cli)
+
+Create a project
+----------------
+
+```
+$ composer create-project enhavo/cms-skeleton [PROJECT-NAME]
+$ cd [PROJECT-NAME]
+```
+
+Configuration
+-------------
+
+Create a `.env.local` and set up your configuration
+
+```
+$ touch .env.local
+```
+
+For example, you can configure the `DATABASE_URL`
+
+```
+DATABASE_URL="mysql://db_user:db_password@127.0.0.1:3306/db_name?serverVersion=8.0&charset=utf8"
+```
+
+Or if you like the template mode use
+
+```
+APP_ENV=template
+```
+
+Generate a secret and add it to your `.env.local`
+
+```
+$ echo "APP_SECRET=$(php -r 'echo bin2hex(random_bytes(16));')" >> .env.local
+```
+
+Install
+-------
+
+With the [enhavo-cli](https://github.com/enhavo/enhavo-cli):
+
+```
+$ enhavo init -a
+```
+
+Or manually:
+
+```
+$ composer install
+$ yarn install
+$ bin/console doctrine:database:create
+$ bin/console doctrine:migrations:migrate
+$ yarn build
+```
+
+Frontend
+--------
+
+```
+$ yarn admin:dev     # dev server for the admin
+$ yarn theme:dev     # dev server for the theme
+$ yarn build         # production build of admin and theme
+```

@@ -1,0 +1,148 @@
+{
+  "navigation": {
+    "main": {
+      "id": 1,
+      "nodes": [
+        {
+          "id": 1,
+          "name": "page",
+          "children": [],
+          "subject": {
+            "id": 1,
+            "title": "Home",
+            "url": "expr:ref('page/homepage.json', 'resource.url')"
+          },
+          "label": "Home",
+          "active": false,
+          "template": "/theme/navigation/main/page.html.twig",
+          "component": null
+        },
+        {
+          "id": 2,
+          "name": "link",
+          "children": [],
+          "subject": {
+            "id": 1,
+            "link": "https://www.google.com",
+            "target": "_blank"
+          },
+          "label": "Link",
+          "active": false,
+          "template": "/theme/navigation/main/link.html.twig",
+          "component": null
+        },
+        {
+          "id": 3,
+          "name": "submenu",
+          "children": [
+            {
+              "id": 4,
+              "name": "page",
+              "children": [],
+              "subject": {
+                "id": 1,
+                "title": "Home",
+                "url": "expr:ref('page/homepage.json', 'resource.url')"
+              },
+              "label": "Home",
+              "active": false,
+              "template": "/theme/navigation/main_submenu/page.html.twig"
+            },
+            {
+              "id": 5,
+              "name": "link",
+              "children": [],
+              "subject": {
+                "id": 1,
+                "link": "https://www.google.com",
+                "target": "_blank"
+              },
+              "label": "Link",
+              "active": false,
+              "template": "/theme/navigation/main_submenu/link.html.twig"
+            }
+          ],
+          "subject": {
+            "id": 1
+          },
+          "label": "Submenu",
+          "active": false,
+          "template": "/theme/navigation/main/submenu.html.twig",
+          "component": null
+        }
+      ]
+    },
+    "footer": {
+      "id": 2,
+      "nodes": [
+        {
+          "id": 1,
+          "name": "page",
+          "children": [],
+          "subject": {
+            "id": 1,
+            "title": "Home",
+            "url": "expr:ref('page/homepage.json', 'resource.url')"
+          },
+          "label": "Home",
+          "active": false,
+          "template": "/theme/navigation/footer/page.html.twig",
+          "component": null
+        },
+        {
+          "id": 2,
+          "name": "link",
+          "children": [],
+          "subject": {
+            "id": 1,
+            "link": "https://www.google.com",
+            "target": "_blank"
+          },
+          "label": "Link",
+          "active": false,
+          "template": "/theme/navigation/footer/link.html.twig",
+          "component": null
+        },
+        {
+          "id": 3,
+          "name": "submenu",
+          "children": [
+            {
+              "id": 4,
+              "name": "page",
+              "children": [],
+              "subject": {
+                "id": 1,
+                "title": "Home",
+                "url": "expr:ref('page/homepage.json', 'resource.url')"
+              },
+              "label": "Home",
+              "active": false,
+              "template": "/theme/navigation/footer/page.html.twig"
+            },
+            {
+              "id": 5,
+              "name": "link",
+              "children": [],
+              "subject": {
+                "id": 1,
+                "link": "https://www.google.com",
+                "target": "_blank"
+              },
+              "label": "Link",
+              "active": false,
+              "template": "/theme/navigation/footer/link.html.twig"
+            }
+          ],
+          "subject": {
+            "id": 1
+          },
+          "label": "Submenu",
+          "active": false,
+          "template": "/theme/navigation/footer/submenu.html.twig",
+          "component": null
+        }
+      ]
+    }
+  }
+}

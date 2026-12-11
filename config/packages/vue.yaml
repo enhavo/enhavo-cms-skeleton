@@ -1,0 +1,5 @@
+enhavo_app:
+    vue:
+        route_providers:
+            routing:
+                type: routing

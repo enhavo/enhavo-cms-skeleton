@@ -1,0 +1,20 @@
+framework:
+    mailer:
+        dsn: '%env(MAILER_DSN)%'
+
+when@dev:
+    framework:
+        mailer:
+            envelope:
+                recipients: ['%env(MAILER_DELIVERY_ADDRESS)%']
+
+when@stage:
+    framework:
+        mailer:
+            envelope:
+                recipients: ['%env(MAILER_DELIVERY_ADDRESS)%']
+
+when@test:
+    framework:
+        mailer:
+            dsn: 'null://null'

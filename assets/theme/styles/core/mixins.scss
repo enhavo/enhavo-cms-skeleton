@@ -1,0 +1,67 @@
+// Breakpoints
+@mixin screenMinWidth($width) {
+  @media (min-width: $width) {
+    @content;
+  }
+}
+
+@mixin screenMaxWidth($width) {
+  @media (max-width: $width) {
+    @content;
+  }
+}
+
+@mixin screenMaxHeight($height) {
+  @media (max-height: $height) {
+    @content;
+  }
+}
+
+// Interaction
+@mixin hover() {
+  @media not (hover: none) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin focusVisible() {
+  &:focus-visible {
+    @content;
+  }
+}
+
+@mixin hoverAndFocusVisible() {
+  @media not (hover: none) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin focusVisible() {
+  &:focus-visible {
+    @content;
+  }
+}
+
+@mixin hoverAndFocusVisible() {
+  @include hover() {
+    @content;
+  }
+  @include focusVisible() {
+    @content;
+  }
+}
+
+// Positioning
+@mixin absFull {position:absolute; top:0; left:0; width:100%; height:100%;}
+@mixin absCentered {position:absolute; top:50%; left:50%; transform:translate(-50%, -50%);}
+@mixin absCenteredHorizontal {position:absolute; left:50%; transform:translateX(-50%);}
+@mixin absCenteredVertical {position:absolute; top:50%; transform:translateY(-50%);}
+
+// Images
+@mixin imgCover {@include absFull; object-fit:cover;}
+@mixin imgContain {@include absFull; object-fit:contain;}
+@mixin bgCovered {background-size:cover; background-position:center center; background-repeat:no-repeat;}

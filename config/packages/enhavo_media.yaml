@@ -1,0 +1,12 @@
+enhavo_media:
+    formats:
+
+when@dev:
+    enhavo_media:
+        file_not_found:
+            handler: Enhavo\Bundle\MediaBundle\FileNotFound\ChainFileNotFoundHandler
+            parameters:
+                handlers:
+#                    Enhavo\Bundle\MediaBundle\FileNotFound\RemoteFileNotFoundHandler:
+#                        server_url: https://domain.tld
+                    Enhavo\Bundle\MediaBundle\FileNotFound\CreateDummyFileNotFoundHandler: []

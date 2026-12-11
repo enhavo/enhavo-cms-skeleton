@@ -1,0 +1,111 @@
+{% macro picture(picture, defaultsize, sources, attr) %}
+    {% if picture %}
+        {% set src = media_url(picture,defaultsize) %}
+        <picture>
+            {% for source in sources %}
+                <source media="{{ source.media }}" srcset="{{ media_url(picture,source.size_name) }}"{% if source.type is defined %} type="{{ source.type }}"{% endif %}>
+            {% endfor %}
+            <img src="{{ src }}"{% if picture.parameters.alt is defined and picture.parameters.alt %} alt="{{ picture.parameters.alt }}"{% elseif media_parameter(picture, 'caption') %} alt="{{  media_parameter(picture, 'caption') }}" {% elseif media_parameter(picture, 'title') %} alt="{{  media_parameter(picture, 'title') }}"{% else %} alt=""{% endif %} {% if picture.parameters.caption is defined and picture.parameters.caption %} title="{{ picture.parameters.caption }}"{% endif %}{% if attr %} {{ attr|raw }}{% endif %} />
+        </picture>
+    {% endif %}
+{% endmacro %}
+
+{% macro pictureLazyLoadDefault(picture, defaultsize, sources, attr, title) %}
+    {% if picture %}
+        {% set src = media_url(picture,defaultsize) %}
+        <picture>
+            {% for source in sources %}
+                {% if source.picture is defined %}
+                    {% set sourcePicture = source.picture %}
+                {% else %}
+                    {% set sourcePicture = picture %}
+                {% endif %}
+                <source media="{{ source.media }}" srcset="" data-srcset="{{ media_url(sourcePicture,source.size_name) }}"{% if source.type is defined %} type="{{ source.type }}"{% endif %}>
+            {% endfor %}
+            <img src="{{ asset('build/theme/images/placeholder.png') }}" data-lazy-load-img-src="{{ src }}" alt="{{ _self.getAlt(picture, title) }}" title="{{ _self.getTitle(picture, title) }}"{% if attr %} {{ attr|raw }}{% endif %}
+            />
+        </picture>
+    {% endif %}
+{% endmacro %}
+
+{% macro image(picture, size, attr, title) %}
+    {% if picture %}
+        {% set src = media_url(picture,size) %}
+        <img src="{{ src }}"
+             alt="{{ _self.getAlt(picture, title) }}"
+             title="{{ _self.getTitle(picture, title) }}"
+            {% if attr %} {{ attr|raw }}{% endif %}
+        />
+    {% endif %}
+{% endmacro %}
+
+{% macro imageLazyLoadDefault(picture, size, attr, title) %}
+    {% if picture %}
+        {% set src = media_url(picture,size) %}
+        <img src="{{ asset('build/theme/images/placeholder.png') }}" data-lazy-load-img-src="{{ src }}"
+            alt="{{ _self.getAlt(picture, title) }}"
+            title="{{ _self.getTitle(picture, title) }}"
+            {% if attr %} {{ attr|raw }}{% endif %}
+        />
+    {% endif %}
+{% endmacro %}
+
+{% macro imageOrVideoLazyLoadDefault(file, image_size, attr, title) %}
+    {% if file %}
+        {% if 'image' in file.mimeType %}
+            {{ _self.imageLazyLoadDefault(file, image_size, attr, title) }}
+        {% elseif 'video' in file.mimeType %}
+            {{ _self.videoLazyLoadMutedLoop(file, attr) }}
+        {% endif %}
+    {% endif %}
+{% endmacro %}
+
+{% macro videoLazyLoadMutedLoop(video, attr) %}
+    {{ _self.videoLazyLoadDefault(video, attr, true, true, true, true, false) }}
+{% endmacro %}
+
+{% macro videoLazyLoadStartable(video, attr) %}
+    {{ _self.videoLazyLoadDefault(video, attr, false, false, false, false, true) }}
+{% endmacro %}
+
+{% macro videoLazyLoadDefault(video, attr, loop, autoplay, muted, playsinline, controls) %}
+    {% if video %}
+        <video src
+               {% if loop %}loop{% endif %}
+            {% if muted %}muted{% endif %}
+            {% if autoplay %}autoplay{% endif %}
+            {% if playsinline %}playsinline{% endif %}
+            {% if controls %}controls{% endif %}
+            {% if attr %} {{ attr|raw }}{% endif %}
+               data-lazy-load-video-src="{{ media_url(video) }}"
+        ></video>
+    {% endif %}
+{% endmacro %}
+
+{% macro videoMutedLoop(video, attr) %}
+    {{ _self.video(video, attr, true, true, true, true) }}
+{% endmacro %}
+
+{% macro videoStartable(video, attr) %}
+    {{ _self.video(video, attr, false, false, false, false) }}
+{% endmacro %}
+
+{% macro video(video, attr, loop, autoplay, muted, playsinline) %}
+    {% if video %}
+        <video src="{{ media_url(video) }}"
+               {% if loop %}loop{% endif %}
+            {% if muted %}muted{% endif %}
+            {% if autoplay %}autoplay{% endif %}
+            {% if playsinline %}playsinline{% endif %}
+            {% if attr %} {{ attr|raw }}{% endif %}
+        ></video>
+    {% endif %}
+{% endmacro %}
+
+{% macro getAlt(picture, fallback) %}
+{% if media_parameter(picture, 'alt') %}{{ media_parameter(picture, 'alt') }}{% elseif media_parameter(picture, 'caption') %}{{ media_parameter(picture, 'caption') }}{% else %}{{ fallback|striptags|trim }}{% endif %}
+{% endmacro %}
+
+{% macro getTitle(picture, fallback) %}
+{% if media_parameter(picture, 'caption') %}{{ media_parameter(picture, 'caption') }}{% else %}{{ fallback|striptags|trim }}{% endif %}
+{% endmacro %}

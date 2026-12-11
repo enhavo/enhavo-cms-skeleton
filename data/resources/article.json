@@ -1,0 +1,25 @@
+{
+  "id": 1,
+  "title": "Sed in libero ut nibh",
+  "picture": null,
+  "teaser": "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim.</p>",
+  "metaDescription": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit.",
+  "pageTitle": "Article1",
+  "noIndex": false,
+  "noFollow": false,
+  "openGraphImage": null,
+  "openGraphTitle": null,
+  "openGraphDescription": null,
+  "canonicalUrl": null,
+  "content": {
+    "name": null,
+    "type": "root",
+    "template": null,
+    "children": [
+      "expr:load('block/text.json')",
+      "expr:load('block/text.json')"
+    ],
+    "data": []
+  },
+  "url": "/articles/article1"
+}
