@@ -86,6 +86,17 @@ Open [http://localhost:8080](http://localhost:8080). The database is available
 on `localhost:3306` (user `enhavo`, password `enhavo`, database `enhavo`).
 Change the ports with `HTTP_PORT` and `DB_PORT` if they are already in use.
 
+For development with hot module replacement, run the vite dev servers inside the container
+
+```
+$ docker compose exec app yarn admin:dev
+$ docker compose exec app yarn theme:dev
+```
+
+The dev server ports are taken from `VITE_ADMIN_PORT` and `VITE_THEME_PORT` in `.env`
+and published with the same port number, because the browser and PHP use the same URL.
+Run `yarn install` inside the container, native modules are compiled for Linux there.
+
 Add packages or other changes for the container to the `Dockerfile` and rebuild
 with `docker compose up -d --build`.
 

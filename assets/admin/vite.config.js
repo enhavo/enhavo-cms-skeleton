@@ -51,6 +51,7 @@ export default defineConfig({
         }
     },
     server: {
+        host: process.env.VITE_SERVER_HOST || 'localhost',
         strictPort: true,
         port: process.env.VITE_ADMIN_PORT,
         origin: 'http://localhost:' + process.env.VITE_ADMIN_PORT,

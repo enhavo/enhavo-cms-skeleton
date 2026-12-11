@@ -5,11 +5,18 @@ services:
     command: ["bash", "-c", "touch /etc/service/sshd/down && exec /sbin/my_init"]
     ports:
       - "${HTTP_PORT:-8080}:80"
+      # vite dev servers (yarn admin:dev / yarn theme:dev), same port inside and outside,
+      # because the browser and PHP both use http://localhost:<port>
+      - "${VITE_ADMIN_PORT:-15142}:${VITE_ADMIN_PORT:-15142}"
+      - "${VITE_THEME_PORT:-5142}:${VITE_THEME_PORT:-5142}"
     volumes:
       - .:/var/www/current
     working_dir: /var/www/current
     environment:
       DATABASE_URL: "mysql://enhavo:enhavo@db:3306/enhavo?serverVersion=12.3.0-MariaDB&charset=utf8mb4"
+      VITE_ADMIN_PORT: ${VITE_ADMIN_PORT:-15142}
+      VITE_THEME_PORT: ${VITE_THEME_PORT:-5142}
+      VITE_SERVER_HOST: 0.0.0.0
     depends_on:
       db:
         condition: service_healthy
